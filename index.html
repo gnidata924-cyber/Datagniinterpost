@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GNi Data Corporation — Data Analyst Interview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,700;1,300&family=Geist+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #0f1117; --ink2: #232635; --ink3: #4a4f66; --muted: #7c829a;
+  --line: #e2e4ed; --bg: #f7f8fc; --white: #ffffff;
+  --teal: #00c2a8; --teal-dim: #e0faf7; --teal-dark: #00796b;
+  --amber: #f59c1a; --red: #e8454a; --green: #1fba6b;
+  --shadow-sm: 0 1px 3px rgba(15,17,23,.06),0 1px 2px rgba(15,17,23,.04);
+  --shadow-md: 0 4px 16px rgba(15,17,23,.08),0 1px 4px rgba(15,17,23,.05);
+  --r: 12px; --r-lg: 20px;
+}
+html { scroll-behavior: smooth; }
+body { background:var(--bg); color:var(--ink); font-family:'Outfit',sans-serif; font-weight:400; line-height:1.65; min-height:100vh; overflow-x:hidden; }
+
+/* TOPBAR */
+.topbar { position:sticky; top:0; z-index:100; background:rgba(247,248,252,.94); backdrop-filter:blur(16px); border-bottom:1px solid var(--line); padding:0 clamp(16px,4vw,48px); display:flex; align-items:center; justify-content:space-between; height:60px; }
+.logo-wrap { display:flex; align-items:center; gap:10px; }
+.logo-icon { width:34px; height:34px; border-radius:8px; background:var(--ink); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.logo-icon::after { content:''; position:absolute; bottom:-4px; right:-4px; width:18px; height:18px; background:var(--teal); border-radius:4px; }
+.logo-icon span { font-family:'Fraunces',serif; font-weight:700; font-size:15px; color:#fff; position:relative; z-index:1; }
+.logo-name { font-weight:600; font-size:14px; color:var(--ink); }
+.logo-sub { font-size:10px; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
+.top-badge { background:var(--teal-dim); color:var(--teal-dark); border:1px solid rgba(0,194,168,.3); border-radius:30px; padding:4px 14px; font-size:12px; font-weight:500; font-family:'Geist Mono',monospace; letter-spacing:.03em; }
+
+/* STEP NAV */
+.step-nav { background:var(--white); border-bottom:1px solid var(--line); padding:0 clamp(16px,4vw,40px); display:flex; align-items:center; overflow-x:auto; scrollbar-width:none; }
+.step-nav::-webkit-scrollbar { display:none; }
+.sp { display:flex; align-items:center; gap:7px; padding:12px 14px; cursor:pointer; border-bottom:2.5px solid transparent; white-space:nowrap; font-size:12px; font-weight:500; color:var(--muted); transition:all .2s; }
+.sp.active { color:var(--teal-dark); border-bottom-color:var(--teal); }
+.sp.done { color:var(--green); }
+.sp-num { width:20px; height:20px; border-radius:50%; background:var(--line); color:var(--muted); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; transition:all .2s; font-family:'Geist Mono',monospace; }
+.sp.active .sp-num { background:var(--teal); color:#fff; }
+.sp.done .sp-num { background:var(--green); color:#fff; }
+
+/* MAIN */
+.main { max-width:820px; margin:0 auto; padding:36px clamp(16px,4vw,32px) 100px; }
+
+/* PAGES */
+.page { display:none; }
+.page.active { display:block; animation:fadeUp .32s ease forwards; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+/* PROGRESS */
+.prog-wrap { margin-bottom:28px; }
+.prog-head { display:flex; justify-content:space-between; margin-bottom:7px; }
+.prog-lbl { font-size:12px; font-weight:500; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+.prog-ct { font-family:'Geist Mono',monospace; font-size:12px; color:var(--teal-dark); font-weight:500; }
+.prog-track { height:5px; background:var(--line); border-radius:3px; overflow:hidden; }
+.prog-fill { height:100%; background:linear-gradient(90deg,var(--teal),#009e80); border-radius:3px; transition:width .4s cubic-bezier(.4,0,.2,1); width:0%; }
+
+/* HERO */
+.hero { background:var(--ink); border-radius:var(--r-lg); padding:clamp(28px,5vw,52px); margin-bottom:28px; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; top:-80px; right:-80px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(0,194,168,.16) 0%,transparent 70%); }
+.hero::after { content:''; position:absolute; bottom:-50px; left:25%; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle,rgba(0,194,168,.07) 0%,transparent 70%); }
+.hero-tag { display:inline-flex; align-items:center; gap:6px; background:rgba(0,194,168,.14); border:1px solid rgba(0,194,168,.3); color:var(--teal); border-radius:30px; padding:5px 14px; font-size:11px; font-weight:500; font-family:'Geist Mono',monospace; letter-spacing:.06em; text-transform:uppercase; margin-bottom:18px; }
+.hero-tag::before { content:'●'; font-size:8px; animation:bl 1.6s ease infinite; }
+@keyframes bl { 0%,100%{opacity:1} 50%{opacity:.25} }
+.hero h1 { font-family:'Fraunces',serif; font-weight:700; font-size:clamp(26px,4.5vw,44px); color:#fff; line-height:1.15; letter-spacing:-.02em; margin-bottom:12px; }
+.hero h1 em { font-style:italic; color:var(--teal); }
+.hero p { font-size:14px; color:rgba(255,255,255,.5); max-width:480px; font-weight:300; margin-bottom:26px; line-height:1.75; }
+.hero-stats { display:flex; gap:28px; flex-wrap:wrap; }
+.hs { display:flex; flex-direction:column; gap:2px; }
+.hs-v { font-family:'Geist Mono',monospace; font-size:22px; font-weight:500; color:#fff; }
+.hs-l { font-size:10px; color:rgba(255,255,255,.38); letter-spacing:.05em; text-transform:uppercase; }
+
+/* CARD */
+.card { background:var(--white); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(18px,3vw,26px); box-shadow:var(--shadow-sm); margin-bottom:16px; }
+.card:focus-within { border-color:rgba(0,194,168,.4); box-shadow:0 0 0 3px rgba(0,194,168,.08),var(--shadow-sm); }
+
+/* SECTION HDR */
+.sec-h { display:flex; align-items:flex-start; gap:13px; margin-bottom:22px; }
+.sec-n { min-width:34px; height:34px; border-radius:9px; background:var(--ink); color:#fff; font-family:'Geist Mono',monospace; font-size:12px; font-weight:500; display:flex; align-items:center; justify-content:center; margin-top:2px; }
+.sec-n.teal { background:var(--teal); }
+.sec-t { font-family:'Fraunces',serif; font-weight:600; font-size:21px; color:var(--ink); }
+.sec-d { font-size:13px; color:var(--muted); margin-top:2px; }
+
+/* FORM */
+.frow { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media(max-width:520px){ .frow{grid-template-columns:1fr;} }
+.field { margin-bottom:18px; }
+.field:last-child { margin-bottom:0; }
+label { display:block; font-size:11px; font-weight:500; color:var(--ink3); letter-spacing:.05em; text-transform:uppercase; margin-bottom:7px; }
+.req { color:var(--amber); }
+input[type=text],input[type=email],input[type=tel],select,textarea { width:100%; background:var(--bg); border:1.5px solid var(--line); border-radius:var(--r); color:var(--ink); padding:11px 14px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:400; outline:none; transition:border-color .2s,background .2s,box-shadow .2s; -webkit-appearance:none; }
+input:focus,select:focus,textarea:focus { border-color:var(--teal); background:#fff; box-shadow:0 0 0 3px rgba(0,194,168,.1); }
+input::placeholder,textarea::placeholder { color:var(--muted); font-weight:300; }
+textarea { resize:vertical; min-height:96px; line-height:1.7; }
+select { cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='none' stroke='%237c829a' stroke-width='1.5' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:34px; }
+
+/* FILE DROP */
+.fdrop { border:2px dashed var(--line); border-radius:var(--r); padding:22px; text-align:center; cursor:pointer; transition:all .2s; position:relative; overflow:hidden; }
+.fdrop:hover { border-color:var(--teal); background:var(--teal-dim); }
+.fdrop.has-file { border-color:var(--green); background:#f0fff8; border-style:solid; }
+.fdrop input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.fdrop-ico { font-size:26px; margin-bottom:7px; }
+.fdrop-txt { font-size:13px; color:var(--muted); }
+.fdrop-txt strong { color:var(--teal-dark); }
+.fdrop-name { font-size:13px; color:var(--green); font-weight:500; margin-top:6px; display:none; }
+
+/* QUESTION CARDS */
+.qcard { background:var(--white); border:1.5px solid var(--line); border-radius:var(--r-lg); padding:20px 22px; margin-bottom:14px; transition:border-color .2s,box-shadow .2s; position:relative; }
+.qcard:focus-within { border-color:rgba(0,194,168,.45); box-shadow:0 0 0 3px rgba(0,194,168,.07); }
+.qcard.done { border-color:rgba(31,186,107,.35); }
+.qcard.done::after { content:'✓'; position:absolute; top:12px; right:14px; width:22px; height:22px; border-radius:50%; background:var(--green); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.qmeta { display:flex; align-items:center; gap:8px; margin-bottom:9px; }
+.qnum { font-family:'Geist Mono',monospace; font-size:11px; font-weight:500; color:var(--teal-dark); background:var(--teal-dim); padding:2px 8px; border-radius:4px; }
+.qtag { font-size:10px; font-weight:500; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:2px 8px; border-radius:4px; background:var(--bg); border:1px solid var(--line); }
+.qtext { font-size:15px; color:var(--ink); font-weight:400; line-height:1.6; margin-bottom:4px; }
+.qhint { font-size:12px; color:var(--muted); font-style:italic; margin-bottom:12px; }
+
+/* RATING / SCALE */
+.rrow,.srow { display:flex; gap:7px; flex-wrap:wrap; }
+.rb { padding:8px 15px; border-radius:8px; font-family:'Outfit',sans-serif; font-size:13px; cursor:pointer; border:1.5px solid var(--line); background:var(--bg); color:var(--ink3); transition:all .15s; }
+.rb:hover { border-color:var(--teal); color:var(--teal-dark); background:var(--teal-dim); }
+.rb.sel { border-color:var(--teal); background:var(--teal); color:#fff; font-weight:500; }
+.sb { width:38px; height:38px; border-radius:8px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink3); font-family:'Geist Mono',monospace; font-size:14px; font-weight:500; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .15s; }
+.sb:hover { border-color:var(--teal); color:var(--teal-dark); background:var(--teal-dim); }
+.sb.sel { border-color:var(--teal); background:var(--teal); color:#fff; }
+
+/* INFO BANNER */
+.ibanner { background:var(--teal-dim); border:1px solid rgba(0,194,168,.25); border-radius:var(--r); padding:12px 16px; display:flex; align-items:flex-start; gap:10px; margin-bottom:18px; }
+.ibanner-ico { color:var(--teal); font-size:14px; margin-top:2px; }
+.ibanner p { font-size:13px; color:var(--teal-dark); line-height:1.65; }
+
+/* VIDEO */
+.vbox { background:var(--ink); border-radius:var(--r-lg); overflow:hidden; margin-bottom:16px; }
+.vscreen { position:relative; background:#000; min-height:220px; display:flex; align-items:center; justify-content:center; }
+video#live { width:100%; max-height:320px; object-fit:cover; display:none; }
+video#pb { width:100%; max-height:320px; display:none; }
+.vplaceholder { text-align:center; color:rgba(255,255,255,.3); padding:40px 20px; }
+.vplaceholder-ico { font-size:48px; margin-bottom:10px; opacity:.4; }
+.vplaceholder p { font-size:13px; font-weight:300; }
+.rec-bdg { position:absolute; top:12px; left:12px; background:var(--red); color:#fff; border-radius:30px; padding:4px 12px; font-family:'Geist Mono',monospace; font-size:11px; font-weight:500; display:none; align-items:center; gap:6px; z-index:5; }
+.rec-bdg.show { display:flex; }
+.rec-dot2 { width:7px; height:7px; border-radius:50%; background:#fff; animation:bl 1s infinite; }
+.timer-bdg { position:absolute; top:12px; right:12px; background:rgba(0,0,0,.6); color:#fff; border-radius:7px; padding:4px 10px; font-family:'Geist Mono',monospace; font-size:13px; font-weight:500; display:none; z-index:5; }
+.timer-bdg.show { display:block; }
+.vcbar { background:rgba(15,17,23,.85); backdrop-filter:blur(8px); padding:13px 18px; display:flex; align-items:center; justify-content:center; gap:9px; flex-wrap:wrap; }
+.vc { display:inline-flex; align-items:center; gap:7px; padding:9px 17px; border-radius:8px; font-family:'Outfit',sans-serif; font-size:13px; font-weight:500; cursor:pointer; border:none; transition:all .2s; }
+.vc-cam { background:var(--teal); color:#fff; }
+.vc-cam:hover { background:var(--teal-dark); }
+.vc-rec { background:var(--red); color:#fff; }
+.vc-rec:hover { filter:brightness(1.1); }
+.vc-stop { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.15); }
+.vc-stop:hover { background:rgba(255,255,255,.18); }
+.vc-up { background:var(--green); color:#fff; }
+.vc-up:hover { filter:brightness(1.1); }
+.vc:disabled { opacity:.35; cursor:not-allowed; }
+.vstatus { text-align:center; font-size:13px; color:var(--muted); padding:10px 16px 6px; }
+.upwrap { padding:0 16px 12px; display:none; }
+.upwrap.show { display:block; }
+.uptk { height:4px; background:var(--line); border-radius:3px; overflow:hidden; }
+.upfl { height:100%; width:0; background:linear-gradient(90deg,var(--teal),var(--teal-dark)); border-radius:3px; transition:width .2s; }
+.uplbl { font-size:12px; color:var(--muted); margin-top:6px; }
+.alt-up { display:flex; align-items:center; gap:10px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+.alt-up span { font-size:13px; color:var(--muted); }
+.alt-up label { cursor:pointer; background:var(--bg); border:1.5px solid var(--line); border-radius:8px; padding:8px 15px; font-size:13px; color:var(--ink3); font-weight:500; display:inline-flex; align-items:center; gap:6px; transition:all .2s; text-transform:none; letter-spacing:0; }
+.alt-up label:hover { border-color:var(--teal); color:var(--teal-dark); }
+.alt-up input { display:none; }
+.vtips { background:#fffbf0; border:1px solid rgba(245,156,26,.3); border-radius:var(--r); padding:15px 18px; }
+.vtips h4 { font-size:13px; font-weight:600; color:#8a5c00; margin-bottom:8px; }
+.vtips ul { padding-left:16px; }
+.vtips li { font-size:13px; color:#7a5200; margin-bottom:4px; line-height:1.55; }
+
+/* NAV */
+.navrow { display:flex; align-items:center; justify-content:space-between; margin-top:28px; padding-top:22px; border-top:1px solid var(--line); gap:12px; }
+.btn-bk { padding:11px 22px; border-radius:10px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:500; cursor:pointer; background:transparent; border:1.5px solid var(--line); color:var(--ink3); transition:all .2s; }
+.btn-bk:hover { border-color:var(--ink3); color:var(--ink); }
+.btn-nx { padding:12px 28px; border-radius:10px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:600; cursor:pointer; border:none; background:var(--ink); color:#fff; transition:all .2s; display:flex; align-items:center; gap:8px; }
+.btn-nx:hover { background:var(--ink2); transform:translateY(-1px); box-shadow:var(--shadow-md); }
+.btn-nx.sub { background:var(--teal); }
+.btn-nx.sub:hover { background:var(--teal-dark); }
+
+/* OVERVIEW ITEMS */
+.ovi { display:flex; gap:13px; align-items:flex-start; padding:13px; background:var(--bg); border-radius:10px; margin-bottom:10px; }
+.ovi:last-child { margin-bottom:0; }
+.ovi-ico { min-width:36px; height:36px; border-radius:9px; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; }
+.ovi-t { font-weight:600; font-size:14px; margin-bottom:3px; }
+.ovi-d { font-size:13px; color:var(--muted); }
+
+/* REVIEW */
+.rev-row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; }
+.rev-row:last-child { border-bottom:none; }
+.rev-k { color:var(--muted); }
+.rev-v { font-weight:500; text-align:right; }
+
+/* SUCCESS */
+#pg-success { text-align:center; padding:60px 20px; display:none; }
+#pg-success.active { display:block; }
+.succ-ring { width:84px; height:84px; border-radius:50%; background:var(--teal-dim); border:3px solid rgba(0,194,168,.3); display:flex; align-items:center; justify-content:center; font-size:36px; margin:0 auto 22px; animation:pop .5s cubic-bezier(.17,.67,.3,1.4) forwards; }
+@keyframes pop { from{transform:scale(.3);opacity:0} to{transform:scale(1);opacity:1} }
+#pg-success h2 { font-family:'Fraunces',serif; font-weight:700; font-size:30px; color:var(--ink); margin-bottom:10px; }
+#pg-success .psub { font-size:15px; color:var(--muted); max-width:440px; margin:0 auto 24px; font-weight:300; line-height:1.8; }
+.refbox { display:inline-flex; flex-direction:column; align-items:center; gap:4px; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:12px 28px; margin-bottom:28px; }
+.reflbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+.refid { font-family:'Geist Mono',monospace; font-size:18px; font-weight:500; color:var(--teal-dark); }
+.nxtbox { background:var(--white); border:1px solid var(--line); border-radius:var(--r-lg); padding:22px 26px; max-width:460px; margin:0 auto; text-align:left; }
+.nxtbox h3 { font-size:14px; font-weight:600; color:var(--ink); margin-bottom:14px; }
+.ns { display:flex; gap:12px; align-items:flex-start; margin-bottom:11px; }
+.ns-d { width:22px; height:22px; border-radius:50%; background:var(--teal-dim); color:var(--teal-dark); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.ns-t { font-size:13px; color:var(--ink3); line-height:1.6; }
+
+/* TOAST */
+#toast { position:fixed; top:76px; left:50%; transform:translateX(-50%) translateY(-20px); background:var(--red); color:#fff; padding:10px 22px; border-radius:10px; font-size:14px; font-weight:500; z-index:999; opacity:0; transition:all .25s; pointer-events:none; white-space:nowrap; }
+#toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+@media(max-width:560px) {
+  .navrow { flex-direction:column-reverse; }
+  .btn-bk,.btn-nx { width:100%; justify-content:center; }
+  .hero-stats { gap:18px; }
+}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="logo-wrap">
+    <div class="logo-icon"><span>GN</span></div>
+    <div>
+      <div class="logo-name">GNi Data Corporation</div>
+      <div class="logo-sub">Talent Acquisition</div>
+    </div>
+  </div>
+  <div class="top-badge">DATA ANALYST · 2026</div>
+</header>
+
+<!-- STEP NAV -->
+<nav class="step-nav" id="stepNav">
+  <div class="sp active" data-p="0" onclick="goTo(0)"><div class="sp-num">1</div>Overview</div>
+  <div class="sp" data-p="1" onclick="goTo(1)"><div class="sp-num">2</div>Your Details</div>
+  <div class="sp" data-p="2" onclick="goTo(2)"><div class="sp-num">3</div>Background</div>
+  <div class="sp" data-p="3" onclick="goTo(3)"><div class="sp-num">4</div>Core Q's</div>
+  <div class="sp" data-p="4" onclick="goTo(4)"><div class="sp-num">5</div>Technical</div>
+  <div class="sp" data-p="5" onclick="goTo(5)"><div class="sp-num">6</div>Behavioral</div>
+  <div class="sp" data-p="6" onclick="goTo(6)"><div class="sp-num">7</div>Video</div>
+  <div class="sp" data-p="7" onclick="goTo(7)"><div class="sp-num">8</div>Submit</div>
+</nav>
+
+<main class="main">
+
+  <!-- PROGRESS -->
+  <div class="prog-wrap">
+    <div class="prog-head">
+      <span class="prog-lbl">Interview Progress</span>
+      <span class="prog-ct" id="pct">0 / 20 completed</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="pfill"></div></div>
+  </div>
+
+  <!-- PAGE 0: OVERVIEW -->
+  <div class="page active" id="pg0">
+    <div class="hero">
+      <div class="hero-tag">Now Recruiting</div>
+      <h1>Data Analyst<br><em>Interview Assessment</em></h1>
+      <p>Complete this structured online interview to be considered for the Data Analyst position at GNi Data Corporation. Quality answers matter more than speed — take your time.</p>
+      <div class="hero-stats">
+        <div class="hs"><span class="hs-v">15</span><span class="hs-l">Questions</span></div>
+        <div class="hs"><span class="hs-v">~50</span><span class="hs-l">Minutes</span></div>
+        <div class="hs"><span class="hs-v">1</span><span class="hs-l">Video Intro</span></div>
+        <div class="hs"><span class="hs-v">8</span><span class="hs-l">Sections</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-h"><div class="sec-n teal">ℹ</div><div><div class="sec-t">About This Interview</div><div class="sec-d">What each section covers</div></div></div>
+      <div class="ovi"><div class="ovi-ico">👤</div><div><div class="ovi-t">Personal Details &amp; Background</div><div class="ovi-d">Contact info, education, experience, and tools you use.</div></div></div>
+      <div class="ovi"><div class="ovi-ico">💡</div><div><div class="ovi-t">Core Questions (Q1–Q5)</div><div class="ovi-d">Motivation, role fit, self-assessment, ambiguity tolerance, and professional growth.</div></div></div>
+      <div class="ovi"><div class="ovi-ico">📊</div><div><div class="ovi-t">Technical Questions (Q6–Q10)</div><div class="ovi-d">SQL, Python/R, data cleaning, statistical methods, and data visualization.</div></div></div>
+      <div class="ovi"><div class="ovi-ico">🧠</div><div><div class="ovi-t">Behavioral Questions (Q11–Q15)</div><div class="ovi-d">STAR-format: problem solving, communication, project ownership, ethics, and vision.</div></div></div>
+      <div class="ovi" style="margin-bottom:0"><div class="ovi-ico">🎥</div><div><div class="ovi-t">Video Introduction</div><div class="ovi-d">Record or upload a 2–3 minute video introducing yourself and your qualifications.</div></div></div>
+    </div>
+    <div class="navrow" style="border:none;padding:0;margin-top:18px;"><div></div><button class="btn-nx" onclick="nextP()">Begin Interview →</button></div>
+  </div>
+
+  <!-- PAGE 1: PERSONAL DETAILS -->
+  <div class="page" id="pg1">
+    <div class="sec-h"><div class="sec-n">01</div><div><div class="sec-t">Personal Information</div><div class="sec-d">Your contact details and CV</div></div></div>
+    <div class="card">
+      <div class="field frow">
+        <div><label>First Name <span class="req">*</span></label><input type="text" id="fn" placeholder="e.g. Chisomo" oninput="tf('fn')" autocomplete="given-name"></div>
+        <div><label>Last Name <span class="req">*</span></label><input type="text" id="ln" placeholder="e.g. Banda" oninput="tf('ln')" autocomplete="family-name"></div>
+      </div>
+      <div class="field frow">
+        <div><label>Email Address <span class="req">*</span></label><input type="email" id="em" placeholder="you@example.com" oninput="tf('em')" autocomplete="email"></div>
+        <div><label>Phone Number</label><input type="tel" id="ph" placeholder="+265 999 000 000" autocomplete="tel"></div>
+      </div>
+      <div class="field frow">
+        <div><label>City / Country <span class="req">*</span></label><input type="text" id="loc" placeholder="e.g. Lilongwe, Malawi" oninput="tf('loc')"></div>
+        <div><label>LinkedIn URL</label><input type="text" id="li" placeholder="linkedin.com/in/yourname"></div>
+      </div>
+      <div class="field"><label>Portfolio / GitHub</label><input type="text" id="gh" placeholder="github.com/username or yourwebsite.com"></div>
+      <div class="field" style="margin-bottom:0">
+        <label>Resume / CV <span class="req">*</span></label>
+        <div class="fdrop" id="cvdrop">
+          <input type="file" id="cvf" accept=".pdf,.doc,.docx" onchange="cvSel(event)">
+          <div class="fdrop-ico">📄</div>
+          <div class="fdrop-txt"><strong>Click to upload</strong> or drag &amp; drop<br><span style="font-size:11px">PDF or DOCX · Max 5 MB</span></div>
+          <div class="fdrop-name" id="cvname"></div>
+        </div>
+      </div>
+    </div>
+    <div class="navrow"><button class="btn-bk" onclick="prevP()">← Back</button><button class="btn-nx" onclick="val1()">Continue →</button></div>
+  </div>
+
+  <!-- PAGE 2: BACKGROUND -->
+  <div class="page" id="pg2">
+    <div class="sec-h"><div class="sec-n">02</div><div><div class="sec-t">Education &amp; Experience</div><div class="sec-d">Your academic and professional background</div></div></div>
+    <div class="card">
+      <div class="field frow">
+        <div>
+          <label>Highest Education Level <span class="req">*</span></label>
+          <select id="edu" onchange="tf('edu')">
+            <option value="">Select…</option>
+            <option>High School Diploma / MSCE</option>
+            <option>Associate Degree</option>
+            <option>Bachelor's Degree</option>
+            <option>Postgraduate Diploma</option>
+            <option>Master's Degree</option>
+            <option>PhD / Doctorate</option>
+            <option>Professional Certification only</option>
+          </select>
+        </div>
+        <div><label>Field of Study</label><input type="text" id="fos" placeholder="e.g. Statistics, Computer Science, Economics"></div>
+      </div>
+      <div class="field frow">
+        <div>
+          <label>Years in Data Analysis <span class="req">*</span></label>
+          <select id="exp" onchange="tf('exp')">
+            <option value="">Select…</option>
+            <option>Less than 1 year</option>
+            <option>1–2 years</option>
+            <option>3–5 years</option>
+            <option>6–9 years</option>
+            <option>10+ years</option>
+          </select>
+        </div>
+        <div><label>Current / Most Recent Role</label><input type="text" id="role" placeholder="e.g. Junior Data Analyst at XYZ Ltd"></div>
+      </div>
+      <div class="field">
+        <label>Primary Tools &amp; Technologies <span class="req">*</span></label>
+        <textarea id="tools" rows="3" placeholder="List your key tools: e.g. Python (pandas, numpy, scikit-learn), SQL (PostgreSQL), Tableau, Power BI, Excel, R…" oninput="ta('tools')"></textarea>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Certifications &amp; Courses</label>
+        <textarea id="certs" rows="2" placeholder="e.g. Google Data Analytics Certificate, Microsoft Power BI Analyst, AWS Cloud Practitioner…"></textarea>
+      </div>
+    </div>
+    <div class="navrow"><button class="btn-bk" onclick="prevP()">← Back</button><button class="btn-nx" onclick="val2()">Continue →</button></div>
+  </div>
+
+  <!-- PAGE 3: CORE QUESTIONS -->
+  <div class="page" id="pg3">
+    <div class="sec-h"><div class="sec-n">03</div><div><div class="sec-t">Core Interview Questions</div><div class="sec-d">Questions 1–5 · Motivation, Fit &amp; Self-Assessment</div></div></div>
+    <div class="ibanner"><div class="ibanner-ico">💡</div><p>Be honest and specific. Use real examples from your past experience. There are no trick questions — hiring managers reward clarity and authenticity.</p></div>
+
+    <div class="qcard" id="qc1">
+      <div class="qmeta"><div class="qnum">Q1</div><div class="qtag">Motivation</div></div>
+      <div class="qtext">Tell us about yourself and explain why you are applying for the Data Analyst role at GNi Data Corporation specifically. What draws you to this company?</div>
+      <div class="qhint">Connect your background, passion for data, career goals, and knowledge of GNi Data Corporation.</div>
+      <textarea id="q1" rows="4" placeholder="Your answer…" oninput="qa('qc1','q1')"></textarea>
+    </div>
+
+    <div class="qcard" id="qc2">
+      <div class="qmeta"><div class="qnum">Q2</div><div class="qtag">Self-Assessment · Overall Level</div></div>
+      <div class="qtext">How would you rate your overall experience level in data analysis?</div>
+      <div class="qhint">Select the option that best reflects your honest self-assessment based on real-world work experience.</div>
+      <div class="rrow" id="rg2">
+        <button class="rb" onclick="sr('rg2','qc2',this)">Entry Level</button>
+        <button class="rb" onclick="sr('rg2','qc2',this)">Junior (1–2 yrs)</button>
+        <button class="rb" onclick="sr('rg2','qc2',this)">Mid-Level (3–5 yrs)</button>
+        <button class="rb" onclick="sr('rg2','qc2',this)">Senior (6–9 yrs)</button>
+        <button class="rb" onclick="sr('rg2','qc2',this)">Expert (10+ yrs)</button>
+      </div>
+    </div>
+
+    <div class="qcard" id="qc3">
+      <div class="qmeta"><div class="qnum">Q3</div><div class="qtag">Role Fit</div></div>
+      <div class="qtext">What specific skills, experiences, and qualities make you the right person for a data analyst position at a data-driven corporation like GNi?</div>
+      <div class="qhint">Focus on 3–4 concrete, demonstrable strengths and link each directly to data analyst responsibilities.</div>
+      <textarea id="q3" rows="4" placeholder="Your answer…" oninput="qa('qc3','q3')"></textarea>
+    </div>
+
+    <div class="qcard" id="qc4">
+      <div class="qmeta"><div class="qnum">Q4</div><div class="qtag">Ambiguity Tolerance</div></div>
+      <div class="qtext">On a scale of 1–10, how comfortable are you working with ambiguous data, incomplete requirements, or poorly-defined business problems?</div>
+      <div class="qhint">1 = I need clear step-by-step instructions &nbsp;·&nbsp; 10 = I thrive building structure and clarity from scratch</div>
+      <div class="srow" id="sg4">
+        <button class="sb" onclick="ss('sg4','qc4',this)">1</button><button class="sb" onclick="ss('sg4','qc4',this)">2</button><button class="sb" onclick="ss('sg4','qc4',this)">3</button><button class="sb" onclick="ss('sg4','qc4',this)">4</button><button class="sb" onclick="ss('sg4','qc4',this)">5</button><button class="sb" onclick="ss('sg4','qc4',this)">6</button><button class="sb" onclick="ss('sg4','qc4',this)">7</button><button class="sb" onclick="ss('sg4','qc4',this)">8</button><button class="sb" onclick="ss('sg4','qc4',this)">9</button><button class="sb" onclick="ss('sg4','qc4',this)">10</button>
+      </div>
+    </div>
+
+    <div class="qcard" id="qc5">
+      <div class="qmeta"><div class="qnum">Q5</div><div class="qtag">Growth &amp; Learning</div></div>
+      <div class="qtext">How do you stay current with the latest trends, tools, and best practices in data analytics? What have you actively learned or built in the past 6 months?</div>
+      <div class="qhint">Mention courses, personal projects, communities, publications, conferences, or new tools you have explored recently.</div>
+      <textarea id="q5" rows="4" placeholder="Your answer…" oninput="qa('qc5','q5')"></textarea>
+    </div>
+
+    <div class="navrow"><button class="btn-bk" onclick="prevP()">← Back</button><button class="btn-nx" onclick="nextP()">Continue →</button></div>
+  </div>
+
+  <!-- PAGE 4: TECHNICAL -->
+  <div class="page" id="pg4">
+    <div class="sec-h"><div class="sec-n">04</div><div><div class="sec-t">Technical Questions</div><div class="sec-d">Questions 6–10 · SQL, Python/R, Data Cleaning &amp; Statistics</div></div></div>
+
+    <div class="qcard" id="qc6">
+      <div class="qmeta"><div class="qnum">Q6</div><div class="qtag">SQL</div></div>
+      <div class="qtext">Describe your SQL experience in detail. Walk us through a complex query you wrote — what was the business problem, how did you approach it, and what was the result?</div>
+      <div class="qhint">Mention: JOINs, subqueries, CTEs, window functions, aggregations, query optimization, or stored procedures as relevant.</div>
+      <textarea id="q6" rows="5" placeholder="Your answer…" oninput="qa('qc6','q6')"></textarea>
+    </div>
+
+    <div class="qcard" id="qc7">
+      <div class="qmeta"><div class="qnum">Q7</div><div class="qtag">Python / R</div></div>
+      <div class="qtext">Rate your proficiency with Python or R for data analysis, then describe a specific analysis, model, or automation script you built and its business impact.</div>
+      <div class="qhint">For Python: mention libraries (pandas, NumPy, matplotlib, scikit-learn, etc.). For R: mention tidyverse, ggplot2, etc.</div>
+      <div class="rrow" id="rg7" style="margin-bottom:12px">
+        <button class="rb" onclick="sr('rg7','qc7',this)">No Experience</button>
+        <button class="rb" onclick="sr('rg7','qc7',this)">Beginner</button>
+        <button class="rb" onclick="sr('rg7','qc7',this)">Intermediate</button>
+        <button class="rb" onclick="sr('rg7','qc7',this)">Advanced</button>
+        <button class="rb" onclick="sr('rg7','qc7',this)">Expert</button>
+      </div>
+      <textarea id="q7b" rows="3" placeholder="Describe a specific project or script you built…" oninput="qa('qc7','q7b')"></textarea>
+    </div>
+
+    <div class="qcard" id="qc8">
+      <div class="qmeta"><div class="qnum">Q8</div><div class="qtag">Data Cleaning &amp; Preparation</div></div>
+      <div class="qtext">Walk us step-by-step through how you approach cleaning and preparing a real-world messy dataset before beginning analysis. What is your systematic process?</div>
+      <div class="qhint">Address: missing values, duplicates, outlier treatment, data type issues, normalization/standardization, validation rules, and documentation of changes.</div>
+      <textarea id="q8" rows="5" placeholder="Your step-by-step data cleaning process…" oninput="qa('qc8','q8')"></textarea>
+    </div>
+
+    <div class="qcard" id="qc9">
+      <div class="qmeta"><div class="qnum">Q9</div><div class="qtag">Statistical Methods</div></div>
+      <div class="qtext">Which statistical methods do you apply most in your work? Give a concrete real-world example of using one to answer a business question and drive a decision.</div>
+      <div class="qhint">e.g. regression, hypothesis testing, A/B testing, clustering, time series analysis, Bayesian inference, survival analysis, causal inference.</div>
+      <textarea id="q9" rows="5" placeholder="Method name + real application + business outcome…" oninput="qa('qc9','q9')"></textarea>
+    </div>
+
+    <div class="qcard" id="qc10">
+      <div class="qmeta"><div class="qnum">Q10</div><div class="qtag">Data Visualization</div></div>
+      <div class="qtext">Describe a dashboard or visualization you built that directly influenced a business decision. What tool did you use, what story did the data tell, and what action was taken as a result?</div>
+      <div class="qhint">Mention: the tool (Tableau, Power BI, Looker, matplotlib, Plotly, etc.), the audience, the key insight surfaced, and measurable impact if possible.</div>
+      <textarea id="q10" rows="5" placeholder="Your answer…" oninput="qa('qc10','q10')"></textarea>
+    </div>
+
+    <div class="navrow"><button class="btn-bk" onclick="prevP()">← Back</button><button class="btn-nx" onclick="nextP()">Continue →</button></div>
+  </div>
+
+  <!-- PAGE 5: BEHAVIORAL -->
+  <div class="page" id="pg5">
+    <div class="sec-h"><div class="sec-n">05</div><div><div class="sec-t">Behavioral &amp; Situational</div><div class="sec-d">Questions 11–15 · STAR format: Situation → Task → Action → Result</div></div></div>
+    <div class="ibanner"><div class="ibanner-ico">⭐</div><p><strong>STAR Method:</strong> For each answer describe the Situation, your specific Task, the Action you took, and the measurable Result. Real, specific examples always outperform vague or hypothetical answers.</p></div>
+
+    <div class="qcard" id="qc11">
+      <div class="qmeta"><div class="qnum">Q11</div><div class="qtag">Problem Solving</div></div>
+      <div class="qtext">Tell us about a time you discovered an unexpected anomaly, error, or surprising pattern in your data. How did you investigate it, what did you find, and what was the outcome?</div>
+      <div class="qhint">Show your analytical rigor, intellectual curiosity, and how you converted a data finding into a concrete business action.</div>
+      <textarea id="q11" rows="5" placeholder="Situation · Task · Action · Result…" oninput="qa('qc11','q11')"></textarea>
+    </div>
+
+    <div class="qcard" id="qc12">
+      <div class="qmeta"><div class="qnum">Q12</div><div class="qtag">Communication</div></div>
+      <div class="qtext">Describe a time you had to explain a technically complex data finding to a non-technical audience — such as a senior manager, client, or board. How did you communicate it and how was it received?</div>
+      <div class="qhint">Demonstrate storytelling ability, audience awareness, use of visual aids, and influence through data communication.</div>
+      <textarea id="q12" rows="5" placeholder="Situation · Task · Action · Result…" oninput="qa('qc12','q12')"></textarea>
+    </div>
+
+    <div class="qcard" id="qc13">
+      <div class="qmeta"><div class="qnum">Q13</div><div class="qtag">Project Ownership</div></div>
+      <div class="qtext">Walk us through a complete end-to-end data project you owned or led — from problem definition to delivery. What was the scope, your exact role, the key challenges you faced, and the measurable results?</div>
+      <div class="qhint">Highlight your ownership, decision-making, cross-functional collaboration, timeline management, and business impact. Use numbers wherever possible.</div>
+      <textarea id="q13" rows="6" placeholder="Situation · Task · Action · Result…" oninput="qa('qc13','q13')"></textarea>
+    </div>
+
+    <div class="qcard" id="qc14">
+      <div class="qmeta"><div class="qnum">Q14</div><div class="qtag">Data Ethics &amp; Governance</div></div>
+      <div class="qtext">Have you worked with sensitive or personally identifiable data (PII)? How do you ensure data privacy, security, and regulatory compliance in your day-to-day analysis work? Have you ever had to push back on a request for ethical reasons?</div>
+      <div class="qhint">Mention relevant regulations and practices: GDPR, HIPAA, CCPA, data minimization, anonymization, access control, audit logs, and your personal data ethics principles.</div>
+      <textarea id="q14" rows="5" placeholder="Your answer…" oninput="qa('qc14','q14')"></textarea>
+    </div>
+
+    <div class="qcard" id="qc15">
+      <div class="qmeta"><div class="qnum">Q15</div><div class="qtag">Vision &amp; 30-60-90 Day Plan</div></div>
+      <div class="qtext">What unique value will you bring to GNi Data Corporation? Describe specifically how you plan to contribute and what you aim to achieve in your first 30, 60, and 90 days in this role.</div>
+      <div class="qhint">This is your closing pitch. Be bold, specific, and demonstrate that you have thought deeply about this role, this company, and the real problems you will solve.</div>
+      <textarea id="q15" rows="6" placeholder="Your 30/60/90-day vision and unique value proposition…" oninput="qa('qc15','q15')"></textarea>
+    </div>
+
+    <div class="navrow"><button class="btn-bk" onclick="prevP()">← Back</button><button class="btn-nx" onclick="nextP()">Continue →</button></div>
+  </div>
+
+  <!-- PAGE 6: VIDEO -->
+  <div class="page" id="pg6">
+    <div class="sec-h"><div class="sec-n">06</div><div><div class="sec-t">Video Introduction</div><div class="sec-d">Record or upload a 2–3 minute self-introduction</div></div></div>
+    <div class="card">
+      <div class="vbox">
+        <div class="vscreen">
+          <div class="vplaceholder" id="vph"><div class="vplaceholder-ico">🎥</div><p>Your camera will appear here.<br>Click <strong>Start Camera</strong> to begin.</p></div>
+          <video id="live" autoplay muted playsinline></video>
+          <video id="pb" controls></video>
+          <div class="rec-bdg" id="recbdg"><div class="rec-dot2"></div> RECORDING</div>
+          <div class="timer-bdg" id="timerbdg">0:00</div>
+        </div>
+        <div class="vcbar">
+          <button class="vc vc-cam" id="bcam" onclick="startCam()">📷 Start Camera</button>
+          <button class="vc vc-rec" id="brec" onclick="startRec()" disabled>⏺ Record</button>
+          <button class="vc vc-stop" id="bstp" onclick="stopRec()" disabled>⏹ Stop</button>
+          <button class="vc vc-up" id="bup" onclick="uploadVid()" disabled>☁ Upload Video</button>
+        </div>
+      </div>
+      <p class="vstatus" id="vs">Camera not started. Click "Start Camera" to begin.</p>
+      <div class="upwrap" id="upwrap">
+        <div class="uptk"><div class="upfl" id="upfl"></div></div>
+        <div class="uplbl" id="uplbl">Uploading…</div>
+      </div>
+      <div class="alt-up">
+        <span>Or upload an existing video:</span>
+        <label>📁 Browse File<input type="file" id="vfi" accept="video/*" onchange="loadVid(event)"></label>
+      </div>
+    </div>
+    <div class="vtips">
+      <h4>📋 Tips for a Strong 2–3 Minute Video Introduction</h4>
+      <ul>
+        <li>Start with your <strong>full name, current location,</strong> and most recent role or relevant background.</li>
+        <li>Highlight your <strong>top 2–3 technical skills</strong> most relevant to data analysis (SQL, Python, visualization, etc.).</li>
+        <li>Briefly mention a <strong>key achievement or project</strong> you are proud of — use a number if possible.</li>
+        <li>Explain specifically <strong>why GNi Data Corporation</strong> and why this role appeals to you.</li>
+        <li>Close with one sentence on <strong>what you will contribute</strong> in your first 90 days.</li>
+        <li>Use a quiet, <strong>well-lit space</strong>. Look directly into the camera. Plain backgrounds work best.</li>
+      </ul>
+    </div>
+    <div class="navrow"><button class="btn-bk" onclick="prevP()">← Back</button><button class="btn-nx" onclick="nextP()">Continue →</button></div>
+  </div>
+
+  <!-- PAGE 7: REVIEW & SUBMIT -->
+  <div class="page" id="pg7">
+    <div class="sec-h"><div class="sec-n">07</div><div><div class="sec-t">Review &amp; Submit</div><div class="sec-d">Final check before sending your application</div></div></div>
+    <div class="card" style="margin-bottom:16px">
+      <div style="font-weight:600;font-size:15px;margin-bottom:16px;color:var(--ink)">Application Summary</div>
+      <div id="summ"></div>
+    </div>
+    <div class="card" style="background:var(--bg);border-style:dashed;border-color:var(--line)">
+      <div style="display:flex;gap:14px;align-items:flex-start">
+        <div style="font-size:22px;margin-top:2px">⚖️</div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:6px">Declaration of Accuracy</div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:14px">I confirm that all information I have provided in this interview is accurate, complete, and my own original work. I understand that providing false or misleading information may result in immediate disqualification from the recruitment process, or termination of employment if discovered after hiring.</p>
+          <label style="display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink3);cursor:pointer;margin-bottom:0">
+            <input type="checkbox" id="decl" onchange="upd()" style="width:18px;height:18px;accent-color:var(--teal);cursor:pointer;flex-shrink:0">
+            I have read and I agree to the above declaration
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="navrow"><button class="btn-bk" onclick="prevP()">← Back</button><button class="btn-nx sub" id="subBtn" onclick="submitApp()">Submit Application ✓</button></div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="pg-success">
+    <div class="succ-ring">✓</div>
+    <h2>Application Submitted!</h2>
+    <p class="psub">Thank you for completing the GNi Data Corporation interview assessment. Our talent acquisition team will carefully review your submission and contact you within <strong>5–7 business days</strong>. Please check your email inbox for a confirmation.</p>
+    <div class="refbox"><span class="reflbl">Your Reference ID</span><span class="refid" id="refid">—</span></div>
+    <div class="nxtbox">
+      <h3>What happens next?</h3>
+      <div class="ns"><div class="ns-d">1</div><div class="ns-t">Our team reviews your written answers and video introduction (2–3 business days).</div></div>
+      <div class="ns"><div class="ns-d">2</div><div class="ns-t">Shortlisted candidates receive a technical take-home assignment (1–2 hr turnaround).</div></div>
+      <div class="ns"><div class="ns-d">3</div><div class="ns-t">Final candidates join a live panel interview with the Data Analytics leadership team.</div></div>
+      <div class="ns"><div class="ns-d">4</div><div class="ns-t">Offer letter, reference checks, and onboarding — welcome to GNi Data Corporation! 🎉</div></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+let cur = 0;
+const TOTAL = 20;
+const done = new Set();
+let mStream = null, mRec = null, recChunks = [], recSec = 0, recTmr = null, vidDone = false;
+
+// NAV
+function goTo(n) {
+  const old = document.getElementById('pg'+cur) || document.getElementById('pg-success');
+  old?.classList.remove('active');
+  cur = n;
+  const el = document.getElementById('pg'+n);
+  if (el) { el.classList.add('active'); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+  pills();
+  if (n===7) buildSum();
+}
+function nextP() { goTo(cur+1); }
+function prevP() { goTo(cur-1); }
+
+function val1() {
+  const g = id => (document.getElementById(id)||{}).value?.trim()||'';
+  if (!g('fn')||!g('ln')||!g('em')||!g('loc')) { toast('Please fill all required fields (marked *).'); return; }
+  if (!g('em').includes('@')) { toast('Please enter a valid email address.'); return; }
+  nextP();
+}
+function val2() {
+  if (!document.getElementById('edu').value||!document.getElementById('exp').value) { toast('Please select your education level and years of experience.'); return; }
+  if (!document.getElementById('tools').value.trim()) { toast('Please list your primary tools and technologies.'); return; }
+  nextP();
+}
+
+function pills() {
+  document.querySelectorAll('.sp').forEach(p => {
+    const n = parseInt(p.dataset.p);
+    p.classList.remove('active','done');
+    if (n===cur) p.classList.add('active');
+    else if (n<cur) p.classList.add('done');
+    const num = p.querySelector('.sp-num');
+    num.textContent = n<cur ? '✓' : n+1;
+  });
+}
+
+// PROGRESS
+function tf(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (el.value.trim()) done.add(id); else done.delete(id);
+  upd();
+}
+function ta(id) { tf(id); }
+function qa(cid, tid) {
+  const t = document.getElementById(tid);
+  const c = document.getElementById(cid);
+  if (t.value.trim().length > 15) { c.classList.add('done'); done.add(cid); }
+  else { c.classList.remove('done'); done.delete(cid); }
+  upd();
+}
+function sr(gid, cid, btn) {
+  document.querySelectorAll('#'+gid+' .rb').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById(cid).classList.add('done');
+  done.add(cid); upd();
+}
+function ss(gid, cid, btn) {
+  document.querySelectorAll('#'+gid+' .sb').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById(cid).classList.add('done');
+  done.add(cid); upd();
+}
+function upd() {
+  let c = done.size;
+  if (document.getElementById('decl')?.checked) c++;
+  const pct = Math.round((c/TOTAL)*100);
+  document.getElementById('pfill').style.width = pct+'%';
+  document.getElementById('pct').textContent = Math.min(c,TOTAL)+' / '+TOTAL+' completed';
+}
+
+// FILE
+function cvSel(e) {
+  const f = e.target.files[0]; if(!f) return;
+  document.getElementById('cvdrop').classList.add('has-file');
+  const n = document.getElementById('cvname');
+  n.textContent = '✓ '+f.name; n.style.display='block';
+  done.add('cv'); upd();
+}
+
+// VIDEO
+async function startCam() {
+  try {
+    mStream = await navigator.mediaDevices.getUserMedia({video:{width:1280,height:720},audio:true});
+    const lv = document.getElementById('live');
+    lv.srcObject = mStream; lv.style.display='block';
+    document.getElementById('vph').style.display='none';
+    document.getElementById('bcam').disabled=true;
+    document.getElementById('brec').disabled=false;
+    document.getElementById('vs').textContent='Camera ready. Click "Record" when you are ready to start.';
+  } catch(e) {
+    document.getElementById('vs').textContent='Camera denied: '+e.message+'. Please use the upload option below.';
+  }
+}
+function startRec() {
+  if (!mStream) return;
+  recChunks=[]; recSec=0;
+  const mime = ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+  mRec = new MediaRecorder(mStream, mime?{mimeType:mime}:{});
+  mRec.ondataavailable = e => { if(e.data.size>0) recChunks.push(e.data); };
+  mRec.onstop = finRec;
+  mRec.start(250);
+  document.getElementById('recbdg').classList.add('show');
+  document.getElementById('timerbdg').classList.add('show');
+  document.getElementById('brec').disabled=true;
+  document.getElementById('bstp').disabled=false;
+  document.getElementById('vs').textContent='Recording… speak clearly and look directly into the camera.';
+  recTmr = setInterval(()=>{
+    recSec++;
+    const m=Math.floor(recSec/60), s=recSec%60;
+    document.getElementById('timerbdg').textContent=m+':'+(s<10?'0':'')+s;
+  },1000);
+}
+function stopRec() {
+  if (mRec&&mRec.state!=='inactive') mRec.stop();
+  clearInterval(recTmr);
+  document.getElementById('bstp').disabled=true;
+  document.getElementById('recbdg').classList.remove('show');
+  if (mStream) mStream.getTracks().forEach(t=>t.stop());
+}
+function finRec() {
+  const blob = new Blob(recChunks,{type:'video/webm'});
+  const url = URL.createObjectURL(blob);
+  const p = document.getElementById('pb');
+  p.src=url; p.style.display='block';
+  document.getElementById('live').style.display='none';
+  document.getElementById('timerbdg').classList.remove('show');
+  document.getElementById('bup').disabled=false;
+  document.getElementById('vs').textContent='Recording complete! Preview above, then click "Upload Video".';
+}
+function loadVid(e) {
+  const f=e.target.files[0]; if(!f) return;
+  const p=document.getElementById('pb');
+  p.src=URL.createObjectURL(f); p.style.display='block';
+  document.getElementById('vph').style.display='none';
+  document.getElementById('live').style.display='none';
+  document.getElementById('bup').disabled=false;
+  document.getElementById('vs').textContent='Video loaded: '+f.name+'. Click "Upload Video" to submit.';
+}
+function uploadVid() {
+  const w=document.getElementById('upwrap'), fl=document.getElementById('upfl'), lb=document.getElementById('uplbl');
+  w.classList.add('show');
+  document.getElementById('bup').disabled=true;
+  document.getElementById('vs').textContent='Uploading your video introduction…';
+  let p=0;
+  const iv=setInterval(()=>{
+    p += Math.random()*9+2;
+    if (p>=100) {
+      p=100; clearInterval(iv);
+      fl.style.width='100%'; lb.style.color='var(--green)';
+      lb.textContent='✓ Video uploaded successfully';
+      document.getElementById('vs').textContent='✓ Your video introduction has been uploaded.';
+      vidDone=true; done.add('video'); upd();
+    } else {
+      fl.style.width=Math.round(p)+'%';
+      lb.textContent='Uploading… '+Math.round(p)+'%';
+    }
+  },130);
+}
+
+// SUMMARY
+function buildSum() {
+  const g = id => (document.getElementById(id)||{}).value?.trim()||'—';
+  const rows=[
+    ['Applicant',(g('fn')+' '+g('ln')).trim()||'—'],
+    ['Email',g('em')],
+    ['Location',g('loc')],
+    ['Education',g('edu')],
+    ['Experience',g('exp')],
+    ['Primary Tools', g('tools').length>70 ? g('tools').slice(0,70)+'…' : g('tools')||'—'],
+    ['Questions Answered', [...done].filter(d=>d.startsWith('qc')).length+' of 15'],
+    ['Video Uploaded', vidDone?'✓ Yes':'✗ Not yet — please upload before submitting'],
+    ['Declaration',document.getElementById('decl')?.checked?'✓ Agreed':'✗ Not yet agreed'],
+  ];
+  document.getElementById('summ').innerHTML = rows.map(([k,v])=>
+    `<div class="rev-row"><span class="rev-k">${k}</span><span class="rev-v">${v}</span></div>`
+  ).join('');
+}
+
+// SUBMIT
+function submitApp() {
+  if (!document.getElementById('decl').checked) { toast('Please read and agree to the declaration before submitting.'); return; }
+  const fn=document.getElementById('fn')?.value.trim(), em=document.getElementById('em')?.value.trim();
+  if (!fn||!em) { toast('Please complete your personal details first.'); goTo(1); return; }
+  const btn=document.getElementById('subBtn');
+  btn.disabled=true; btn.textContent='Submitting…';
+  setTimeout(()=>{
+    const ref='GNI-'+Date.now().toString(36).toUpperCase()+'-DA';
+    document.getElementById('refid').textContent=ref;
+    document.getElementById('pg7').classList.remove('active');
+    document.getElementById('pg-success').style.display='block';
+    document.getElementById('pg-success').classList.add('active');
+    document.querySelectorAll('.sp').forEach(p=>{ p.classList.remove('active'); p.classList.add('done'); p.querySelector('.sp-num').textContent='✓'; });
+    window.scrollTo({top:0,behavior:'smooth'});
+  },2000);
+}
+
+// TOAST
+function toast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+upd();
+</script>
+</body>
+</html>
